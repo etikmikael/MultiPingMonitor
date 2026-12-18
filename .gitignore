@@ -424,3 +424,26 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# MultiPingMonitor - local configuration
+config.json
+config.*.json
+
+# Monitoring logs
+Logs/
+logs/
+*.csv
+
+# Local host lists
+hosts.txt
+iplist.txt
+
+# Build output
+bin/
+obj/
+publish/
+
+# Local certificates and keys
+*.pfx
+*.p12
+*.key

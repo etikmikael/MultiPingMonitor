@@ -18,6 +18,9 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
       - name: Install .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:

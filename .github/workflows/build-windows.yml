@@ -15,24 +15,40 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 1
+
       - name: Install .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+
       - name: Restore
         run: dotnet restore MultiPingMonitor.csproj
+
       - name: Publish portable Windows x64 folder
-        run: dotnet publish MultiPingMonitor.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o publish
+        run: dotnet publish MultiPingMonitor.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishReadyToRun=false -p:DebugType=none -p:DebugSymbols=false -p:SatelliteResourceLanguages=en -o publish
+
+      - name: Create release ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish\* -DestinationPath MultiPingMonitor-win-x64.zip -CompressionLevel Optimal
+
+      - name: Show ZIP size
+        shell: pwsh
+        run: |
+          Get-Item MultiPingMonitor-win-x64.zip |
+            Select-Object Name, Length
+
       - name: Upload unsigned build artifact
         uses: actions/upload-artifact@v4
         with:
           name: MultiPingMonitor-win-x64-UNSIGNED
-          path: publish/
+          path: MultiPingMonitor-win-x64.zip
           if-no-files-found: error
           retention-days: 7
